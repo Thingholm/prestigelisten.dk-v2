@@ -18,7 +18,7 @@ export default function SearchRiders({
     const [query, setQuery] = useState("");
 
     const handleClick = (rider: Tables<"riders">) => {
-        router.push(`/dashboard/twitter-images/${rider.id}`);
+        router.push(`/dashboard/some-images/${rider.id}`);
     };
 
     const normalizedQuery = query.trim().toLowerCase();

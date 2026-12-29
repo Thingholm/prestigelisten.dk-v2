@@ -24,8 +24,8 @@ const items = [
         icon: ArrowDownToLine,
     },
     {
-        title: "X/Twitter billeder",
-        url: "/dashboard/twitter-images",
+        title: "SoMe billeder",
+        url: "/dashboard/some-images",
         icon: Wallpaper,
     },
 ]

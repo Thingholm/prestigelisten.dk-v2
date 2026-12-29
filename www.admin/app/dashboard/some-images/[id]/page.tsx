@@ -3,7 +3,7 @@ import { getResultsThisYear } from "@/lib/db/results";
 import { getRiderById, getRiders } from "@/lib/db/riders";
 import { calculateRankingEvolutionForRider } from "@/lib/helpers/ranking-evolution";
 import { createClient } from "@/lib/supabase/server";
-import TwitterImageTool from "@/components/twitter-image/TwitterImageTool";
+import ImageTool from "@/components/twitter-image/ImageTool";
 import { redirect } from "next/navigation";
 
 export default async function Page({
@@ -39,7 +39,7 @@ export default async function Page({
         : null;
 
     return (
-        <TwitterImageTool
+        <ImageTool
             rider={rider}
             rankingEvolution={rankingEvolution}
             riderPoints={riderPoints}
