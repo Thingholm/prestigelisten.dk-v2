@@ -8,5 +8,5 @@ export const getPointSystem = async () => {
 
     if (error) { throw error; }
 
-    return data ;
+    return data;
 };

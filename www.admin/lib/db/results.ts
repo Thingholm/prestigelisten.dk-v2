@@ -2,7 +2,7 @@ import { createClient } from "../supabase/server";
 
 export const getResultsThisYear = async () => {
     const supabase = await createClient();
-    const { data, error } = await supabase    
+    const { data, error } = await supabase
         .from("results")
         .select(`
             *,

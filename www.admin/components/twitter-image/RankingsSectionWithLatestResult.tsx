@@ -1,23 +1,23 @@
-import { Rider } from "@/db/rider";
-import { Settings } from "./ContentWrapper";
-import { RankingEvolution } from "@/lib/helpers/rankingEvolution";
-import { useTranslations } from "next-intl";
+import { Rider } from "@/lib/db/riders";
+import { Settings } from "./types";
+import { RankingEvolution } from "@/lib/helpers/ranking-evolution";
+import { Locale, translations } from "@/lib/i18n/twitter-image-translations";
 import { rankBy } from "@/lib/helpers/rank";
-import RankDisplay from "../_components/RankDisplay";
-import { getGroupedResultName } from "@/lib/helpers/resultNames";
+import RankDisplay from "./RankDisplay";
+import { getGroupedResultName } from "@/lib/helpers/result-names";
 
 export default function RankingsSectionWithLatestResult({
     rankingEvolution,
     rider,
     settings,
+    locale,
 }: Readonly<{
     rankingEvolution: RankingEvolution,
-    rider: Rider,
-    settings: Settings
+    rider: NonNullable<Rider>,
+    settings: Settings,
+    locale: Locale,
 }>) {
-    const t = useTranslations("twitterCard");
-    const tResultNames = useTranslations("getResultNames");
-    const tNations = useTranslations("nations")
+    const t = translations[locale];
 
     const alltimeRank = rankingEvolution.rankings.find(r => r.id == rider.id)?.rank;
     const oldAlltimeRank = rankingEvolution.prevRankings?.find(r => r.id == rider.id)?.rank;
@@ -27,7 +27,7 @@ export default function RankingsSectionWithLatestResult({
     const oldNationRank = rankingEvolution.prevRankings && rankBy(rankingEvolution.prevRankings.filter(r => r.nation_id == rider.nation_id), "points").find(r => r.id == rider.id)?.rank;
     const yearRank = rankingEvolution.prevRankings && rankBy(rankingEvolution.rankings.filter(r => r.year == rider.year), "points").find(r => r.id == rider.id)?.rank;
     const oldYearRank = rankingEvolution.prevRankings && rankBy(rankingEvolution.prevRankings.filter(r => r.year == rider.year), "points").find(r => r.id == rider.id)?.rank;
-    
+
     const latestResultGroup = rankingEvolution.results.find(r => r.key == rider.id);
 
     return (
@@ -38,46 +38,46 @@ export default function RankingsSectionWithLatestResult({
                         .sort((a, b) => b.points - a.points)
                         .map((result, resultIndex) => (
                             <span key={resultIndex}>
-                                {resultIndex > 0  
+                                {resultIndex > 0
                                     ? (resultIndex == latestResultGroup.results.length - 1
-                                        ? ` ${t("and")} `
+                                        ? ` ${t.twitterCard.and} `
                                         : ", ")
                                     : ""
                                 }
-                                <span>{getGroupedResultName(result, tResultNames, true)}</span>
+                                <span>{getGroupedResultName(result, t, true)}</span>
                             </span>
                         ))
                     }
                 </p>
-                <p className="text-nowrap pl-2 lowercase">{latestResultGroup?.points} {t("points")}</p>
+                <p className="text-nowrap pl-2 lowercase">{latestResultGroup?.points} {t.twitterCard.points}</p>
             </div>
             <div className="flex justify-between gap-2 mt-2">
-                {settings.showAllTimeRanking && alltimeRank && 
-                    <RankDisplay 
+                {settings.showAllTimeRanking && alltimeRank &&
+                    <RankDisplay
                         rank={alltimeRank}
                         oldRank={oldAlltimeRank}
-                        title={t("allTime")}
+                        title={t.twitterCard.allTime}
                     />
                 }
-                {settings.showActiveRanking && activeRank && 
-                    <RankDisplay 
-                        rank={activeRank} 
+                {settings.showActiveRanking && activeRank &&
+                    <RankDisplay
+                        rank={activeRank}
                         oldRank={oldActiveRank}
-                        title={t("active")}
+                        title={t.twitterCard.active}
                     />
                 }
-                {settings.showNationsRanking && nationRank && 
-                    <RankDisplay 
+                {settings.showNationsRanking && nationRank && rider.nations &&
+                    <RankDisplay
                         rank={nationRank}
                         oldRank={oldNationRank}
-                        title={tNations(`${rider.nations.code}.name`)}
+                        title={t.nations[rider.nations.code]?.name}
                     />
                 }
-                {settings.showBirthYearRanking && yearRank && rider.year && 
-                    <RankDisplay 
-                        rank={yearRank} 
+                {settings.showBirthYearRanking && yearRank && rider.year &&
+                    <RankDisplay
+                        rank={yearRank}
                         oldRank={oldYearRank}
-                        title={t("fromYear", { year: rider.year })}
+                        title={t.twitterCard.fromYear.replace("{year}", String(rider.year))}
                     />
                 }
             </div>
